@@ -1,0 +1,10 @@
+{
+  "name": "tigr-wireguard",
+  "description": "WireGuard: Noise IKpsk2 handshake, transport packets, cookies and timers (sans-IO).",
+  "latest": "",
+  "versions": {},
+  "imports": [
+    "wireguard"
+  ],
+  "verified_targets": []
+}
