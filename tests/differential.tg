@@ -1,0 +1,71 @@
+"""Differential test: decode libzstd frames (made by tests/reference/rust/zstdref) and compare with the corpus.
+
+Usage: differential CORPUS ZSTDIR
+"""
+
+import fs
+import sys
+from zstd import ZstdDecoder, zstd_decoder, zstd_decompress
+
+
+def main(args: list[str]) -> None:
+    corpus: str = args[0]
+    refs: str = args[1]
+    passed: int = 0
+    chunked: int = 0
+    for name in fs.read_text(corpus + "/manifest.txt").replace("\r\n", "\n").split("\n"):
+        if name == "":
+            continue
+        want: list[int] = fs.read_bytes(corpus + "/" + name + ".bin")
+        for tag in ["L-5", "L1", "L3", "L9", "L19", "L22", "L-5c", "L1c", "L3c", "L9c", "L19c", "L22c", "Lstream"]:
+            path: str = refs + "/" + name + "." + tag + ".zst"
+            packed: list[int] = fs.read_bytes(path)
+            got: list[int] = zstd_decompress(packed, len(want))
+            if got != want:
+                print("FAIL", name, tag)
+                assert False
+            passed += 1
+            if tag == "L3c" or tag == "L19":
+                for chunk in [1, 777, 65536]:
+                    if chunk == 1 and len(packed) > 3000:
+                        continue
+                    dec: ZstdDecoder = zstd_decoder(len(want), 8388608)
+                    out: list[int] = []
+                    pos: int = 0
+                    while pos < len(packed):
+                        end: int = pos + chunk
+                        if end > len(packed):
+                            end = len(packed)
+                        out.extend(dec.feed(packed[pos:end]))
+                        pos = end
+                    dec.finish()
+                    assert out == want
+                    chunked += 1
+    print("PASS decoded", passed, "frames and", chunked, "chunked streams")
+
+
+def fuzz(refs: str) -> None:
+    # mutate real compressed frames (Huffman and FSE paths); decoding must succeed or raise ValueError
+    x: int = 12345
+    ok: int = 0
+    bad: int = 0
+    for name in ["hello.L3", "lorem_20.L1", "csv_120k.L3c", "mixed_250k.L9", "dna_100k.L19c", "counters_80k.L1"]:
+        base: list[int] = fs.read_bytes(refs + "/" + name + ".zst")
+        for r in range(150):
+            m: list[int] = base[:]
+            for k in range(1 + r % 4):
+                x = (x * 48271) % 2147483647
+                m[x % len(m)] = (x >> 8) & 255
+            if r % 5 == 0:
+                x = (x * 48271) % 2147483647
+                m = m[0:x % len(m)]
+            try:
+                zstd_decompress(m, 1000000)
+                ok += 1
+            except ValueError:
+                bad += 1
+    print("fuzz:", ok, "decoded,", bad, "rejected")
+
+
+main(sys.argv[1:])
+fuzz(sys.argv[2])
