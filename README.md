@@ -1,6 +1,6 @@
 ﻿# tigr-zstd
 
-Zstandard (RFC 8878) decoder for Tigr: sans-IO streaming frames with configurable output and window limits, XXH64 content checksum verification. No dictionary support. Pure Tigr, no native code.
+Zstandard (RFC 8878) decoder for Tigr: one-shot and sans-IO streaming decompression with output and window limits and XXH64 content checksum verification. Pure Tigr. It does not compress and does not support dictionaries. Tested on Windows x64.
 
 ## Install
 
@@ -11,50 +11,21 @@ daomai install tigr-zstd
 ## Quick start
 
 ```tigr
-import zstd
+from zstd import zstd_decompress
 
-# Decompress a complete zstd frame in one call
-data: list[int] = read_file_bytes("archive.zst")
-plain: list[int] = zstd.zstd_decompress(data, 10 * 1024 * 1024)
+def main() -> None:
+    frame: list[int] = [0x28, 0xB5, 0x2F, 0xFD, 0x20, 0x04, 0x21, 0x00, 0x00, 84, 105, 103, 114]
+    print(zstd_decompress(frame, 1024))    # [84, 105, 103, 114]
 
-# Streaming decompression
-dec: zstd.ZstdDecoder = zstd.zstd_decoder(10 * 1024 * 1024, 8 * 1024 * 1024)
-while has_more_input():
-    chunk: list[int] = read_next_chunk()
-    out: list[int] = dec.feed(chunk)
-    write_output(out)
-dec.finish()
+main()
 ```
 
-## API
+Data is a `list[int]` of bytes (0 to 255). The second argument is the largest output you accept.
 
-### `zstd_decompress(data: list[int], max_output: int) -> list[int]`
-Decode one or more concatenated frames from `data`. Raises `ValueError` if the output exceeds `max_output` bytes or if any error is detected.
+## Imports
 
-### `zstd_decoder(max_output: int, max_window: int) -> ZstdDecoder`
-Create a streaming decoder. `max_output` caps the total output across all frames; `max_window` caps the window size a single frame may declare (minimum 1024). Both violations raise `ValueError`.
+| Import | Gives | Pages |
+|---|---|---|
+| `zstd` | `zstd_decompress`, `zstd_decoder`, `ZstdDecoder` | [One-shot](zstd/docs/one-shot.md), [Streaming](zstd/docs/streaming.md), [Limits](zstd/docs/limits.md) |
 
-### `ZstdDecoder`
-Sans-IO streaming state machine.
-
-- `feed(data: list[int]) -> list[int]` — decode more input and return the output of every block it completes. Call repeatedly as chunks arrive.
-- `finish() -> None` — verify that the input ended at a frame boundary; raises `ValueError` if the stream is truncated.
-- `finished() -> bool` — `True` when positioned at a frame boundary after at least one complete frame.
-- `total_out() -> int` — total bytes produced so far.
-
-### `Fse`
-FSE (Finite State Entropy) decoding table. Used internally.
-
-### `Huff`
-Huffman decoding table. Used internally.
-
-## Platform support
-
-| Platform | Status |
-|----------|--------|
-| Windows x64 | ✅ |
-| Linux x64 | ❌ |
-| Android ARM64 | ❌ |
-
-## License
-MIT or Apache-2.0 — see LICENSE files.
+Full index: [zstd/docs/README.md](zstd/docs/README.md). Licence: [MIT](zstd/LICENSE-MIT) or [Apache-2.0](zstd/LICENSE-APACHE); see also the [upstream notice](zstd/LICENSE-UPSTREAM).

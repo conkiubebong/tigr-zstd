@@ -9,8 +9,8 @@
 
 ## Source ownership
 
-- `zstd.tg`: frame state machine, literals and sequences sections, FSE and Huffman tables.
+- `zstd/__init__.tg`: frame state machine, literals and sequences sections, FSE and Huffman tables.
 
 ## Dependencies
 
-- `zstd.tg` -> `xxhash` (`tigr-xxhash`) for the content checksum.
+- `zstd/__init__.tg` -> `xxhash` (`tigr-xxhash`) for the content checksum.
