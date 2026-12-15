@@ -1,7 +1,7 @@
 {
   "name": "tigr_zstd",
   "description": "Zstandard (RFC 8878) decoder for Tigr: sans-IO streaming frames, window and output limits, XXH64 content checksum.",
-  "latest": "v0.1.0",
+  "latest": "v0.2.0",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-zstd/releases/download/v0.1.0/tigr-zstd-v0.1.0.zip",
@@ -9,6 +9,14 @@
       "date": "2026-12-12",
       "dependencies": {
         "tigr-xxhash": "v0.1.0"
+      }
+    },
+    "v0.2.0": {
+      "url": "https://github.com/conkiubebong/tigr_zstd/releases/download/v0.2.0/tigr_zstd-v0.2.0.zip",
+      "sha256": "a778df2ae9ed37b2246e65cac5169554141ea2513045c9ee9a9ef45f5ffddcac",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_xxhash": "v0.2.0"
       }
     }
   },
