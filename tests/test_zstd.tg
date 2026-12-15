@@ -1,6 +1,6 @@
-"""tigr-zstd unit tests: hand-made frames, damage, limits and mutation fuzz.
+"""tigr_zstd unit tests: hand-made frames, damage, limits and mutation fuzz.
 
-Run: daomai run tests/test_zstd.tg --path . --path ../tigr-xxhash
+Run: daomai run tests/test_zstd.tg --path . --path ../tigr_xxhash
 """
 
 from zstd import ZstdDecoder, zstd_decoder, zstd_decompress
@@ -86,7 +86,7 @@ def main() -> None:
     # random bytes are never a valid frame
     for r in range(50):
         assert rejects(sample(64, r), 1000)
-    print("PASS tigr-zstd unit tests;", survived, "mutants decoded,", rejected, "rejected")
+    print("PASS tigr_zstd unit tests;", survived, "mutants decoded,", rejected, "rejected")
 
 
 main()

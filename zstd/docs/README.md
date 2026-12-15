@@ -1,4 +1,4 @@
-# tigr-zstd documentation
+# tigr_zstd documentation
 
 - [One-shot decompression](one-shot.md): a whole buffer or file in one call.
 - [Streaming decompression](streaming.md): feeding input in chunks.
@@ -14,4 +14,4 @@ Verified on Windows x64. Other targets have not been verified.
 
 ## Where the code is
 
-The [module map](../MODULE_MAP.md) lists the capabilities, the source file and the dependency (`tigr-xxhash`).
+The [module map](../MODULE_MAP.md) lists the capabilities, the source file and the dependency (`tigr_xxhash`).

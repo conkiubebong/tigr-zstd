@@ -1,11 +1,11 @@
-﻿# tigr-zstd
+﻿# tigr_zstd
 
 Zstandard (RFC 8878) decoder for Tigr: one-shot and sans-IO streaming decompression with output and window limits and XXH64 content checksum verification. Pure Tigr. It does not compress and does not support dictionaries. Tested on Windows x64.
 
 ## Install
 
 ```
-daomai install tigr-zstd
+daomai install tigr_zstd
 ```
 
 ## Quick start

@@ -10,5 +10,5 @@ def main(args: list[str]) -> None:
     for i in range(rounds):
         out = zstd_decompress(z, 100000000)
     t1: float = time.monotonic()
-    print("tigr-zstd decompress_MBps", float(len(out) * rounds) / 1000000.0 / (t1 - t0), "in", len(z), "out", len(out))
+    print("tigr_zstd decompress_MBps", float(len(out) * rounds) / 1000000.0 / (t1 - t0), "in", len(z), "out", len(out))
 main(sys.argv[1:])

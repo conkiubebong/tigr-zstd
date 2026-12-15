@@ -1,7 +1,7 @@
-// Reference frames from libzstd (through the `zstd` crate) for tigr-zstd.
+// Reference frames from libzstd (through the `zstd` crate) for tigr_zstd.
 //
 //   zstdref ref CORPUS OUT    compress every corpus file at several levels into OUT/NAME.Lx.zst
-//                             (Lx.c = with content checksum); the corpus comes from tigr-deflate/tests/reference/go/zref
+//                             (Lx.c = with content checksum); the corpus comes from tigr_deflate/tests/reference/go/zref
 use std::fs;
 use std::io::Write;
 use std::path::Path;

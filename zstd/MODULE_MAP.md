@@ -13,4 +13,4 @@
 
 ## Dependencies
 
-- `zstd/__init__.tg` -> `xxhash` (`tigr-xxhash`) for the content checksum.
+- `zstd/__init__.tg` -> `xxhash` (`tigr_xxhash`) for the content checksum.

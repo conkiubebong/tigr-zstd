@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Errors are `ValueError`, with a message that starts with `tigr-zstd: `.
+Errors are `ValueError`, with a message that starts with `tigr_zstd: `.
 
 | Message | Cause and what to do |
 |---|---|

@@ -21,7 +21,7 @@ def main() -> None:
     try:
         zstd_decompress(frame, 9)
     except ValueError as e:
-        print(str(e))    # tigr-zstd: output limit exceeded
+        print(str(e))    # tigr_zstd: output limit exceeded
 
 main()
 ```

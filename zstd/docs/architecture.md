@@ -19,16 +19,16 @@ Everything is in [`__init__.tg`](../__init__.tg). `ZstdDecoder` collects input u
 
 The file also defines `Fse` (FSE decoding table), `Huff` (Huffman decoding table) and the code tables `LL_BASE`, `LL_BITS`, `ML_BASE`, `ML_BITS`, `LL_DEFAULT`, `ML_DEFAULT`, `OF_DEFAULT`. They are internal to the decoder and not meant to be used directly.
 
-The only dependency is `Xxh64` from `tigr-xxhash`.
+The only dependency is `Xxh64` from `tigr_xxhash`.
 
 ## Tests
 
-The tests are in `tests/` of the repository, not in the installed package. With `tigr-xxhash` checked out next to the repository:
+The tests are in `tests/` of the repository, not in the installed package. With `tigr_xxhash` checked out next to the repository:
 
 ```
-daomai run tests/test_zstd.tg --path . --path ../tigr-xxhash
+daomai run tests/test_zstd.tg --path . --path ../tigr_xxhash
 ```
 
 - `tests/test_zstd.tg`: hand-made frames, damaged input, limits and mutation fuzzing.
-- `tests/differential.tg CORPUS ZSTDIR`: decodes frames written by libzstd and compares them with the originals. `tests/reference/rust/zstdref` makes the frames; the corpus comes from `tigr-deflate/tests/reference/go/zref`.
+- `tests/differential.tg CORPUS ZSTDIR`: decodes frames written by libzstd and compares them with the originals. `tests/reference/rust/zstdref` makes the frames; the corpus comes from `tigr_deflate/tests/reference/go/zref`.
 - `tests/bench.tg FILE ROUNDS`: decompression throughput.

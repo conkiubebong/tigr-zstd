@@ -27,7 +27,7 @@ OF_DEFAULT: list[int] = [1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
 
 
 def _fail(message: str) -> None:
-    raise ValueError("tigr-zstd: " + message)
+    raise ValueError("tigr_zstd: " + message)
 
 
 def _bitlen(x: int) -> int:
@@ -376,7 +376,7 @@ class ZstdDecoder:
 def zstd_decoder(max_output: int, max_window: int) -> ZstdDecoder:
     """Streaming decoder; max_output caps the total output, max_window the window a frame may declare."""
     if max_output < 0 or max_window < 1024:
-        raise ValueError("tigr-zstd: invalid limits")
+        raise ValueError("tigr_zstd: invalid limits")
     d: ZstdDecoder = ZstdDecoder()
     d.max_output = max_output
     d.max_window = max_window
