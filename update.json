@@ -1,6 +1,10 @@
 {
   "name": "tigr_zstd",
   "description": "Zstandard (RFC 8878) decoder for Tigr: sans-IO streaming frames, window and output limits, XXH64 content checksum.",
+  "summary": "Zstandard (RFC 8878) decompression: one-shot and sans-IO streaming with output and window limits and XXH64 checksum verification; no compression.",
+  "domain": "compression",
+  "use_when": "Use it to decompress .zst data; it cannot compress, so it is decode-only.",
+  "keywords": ["zstd", "zstandard", "rfc 8878", "decompress", "decoder", "frame", "xxh64", "zst"],
   "latest": "v0.2.0",
   "versions": {
     "v0.1.0": {
